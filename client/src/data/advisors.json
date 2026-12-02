@@ -543,6 +543,58 @@
         }
       ]
     },
+    "lily-fleck": {
+      "name": "Lily Fleck",
+      "firstName": "Lily",
+      "title": "Mortgage Advisor",
+      "company": "NEO Home Loans",
+      "nmls": "2882041",
+      "yearsExperience": "<1",
+      "phone": "(719) 826-6412",
+      "phoneTel": "7198266412",
+      "email": "lily.fleck@neohomeloans.com",
+      "address": "Colorado Springs, CO",
+      "city": "Colorado Springs",
+      "state": "Colorado",
+      "stateAbbr": "CO",
+      "applyUrl": "https://neohomeloans.com/start/r/PENDING",
+      "calendarUrl": "",
+      "headshot": "PENDING_UPLOAD",
+      "heroBgImage": "https://mettlehq.com/wp-content/uploads/2024/02/Blog-Cover-Photo-2024-02-02T102646.427.png",
+      "heroTestimonialImage": "https://mettlehq.com/wp-content/uploads/2026/08/Ed-ward.png",
+      "heroTestimonialAlt": "Client testimonial - NEO Home Loans",
+      "logoUrl": "https://mettlehq.com/wp-content/uploads/2026/07/Neo-better-Color.png",
+      "reviewsApiKey": "P4QzRCIlzvBbuhx6WI5Vf3lPvpbYOc4RsOdRXFs1TJICt-WcpzoySbIt9iZOp3lNsOJqskVxJ1ub7xSh",
+      "reviewsWidgetKey": "-l-hI5VqDtrz27hhqWWCEA",
+      "bnTouchUserId": "PENDING",
+      "bnTouchWebFormId": "5361",
+      "bnTouchSource": "Lily Fleck",
+      "heroHeadline": ["Helping Homebuyers Feel Confident", "About the Mortgage Process"],
+      "heroSubhead": "Lily believes in getting to know you first, explaining everything in plain language, and keeping you informed every step of the way.",
+      "heroBio": "As part of the NEO Home Loans team, Lily helps homebuyers feel confident about the mortgage process by listening to your goals and explaining your options clearly.",
+      "trustBarHeading": "Helping Homebuyers Across Colorado",
+      "trustBarItems": ["Medical Professionals", "First-Time Buyers", "Investment Properties", "Refinancing", "Home Purchase", "Clear Communication"],
+      "trustBarFootnote": "Dedicated to helping homebuyers feel informed and confident through every step of the mortgage process",
+      "reviewsSectionHeading": "See Why Homebuyers Trust Lily",
+      "reviewsSectionSubhead": "Real stories from homebuyers across Colorado",
+      "aboutBio": [
+        "Lily Fleck is part of the team at NEO Home Loans, where she helps homebuyers feel more confident about the mortgage process.",
+        "At NEO, we start by getting to know you and what you want homeownership to look like. From there, we walk you through your options in plain language and build a plan around your goals.",
+        "Lily helps keep you informed along the way so you know what to expect from your first conversation through closing. Outside of work, Lily enjoys hitting the hiking trails, playing soccer, and unwinding with a good video game."
+      ],
+      "aboutTags": ["Colorado Springs, CO", "NEO Home Loans", "First-Time Buyer Specialist", "Medical Professional Loans", "Investment Properties"],
+      "aboutWhyChoose": ["Clear Communication", "Patient & Knowledgeable", "First-Time Buyer Expertise", "Medical Professional Experience", "Investment Property Knowledge", "Puts You First"],
+      "footerDescription": "Mortgage advisor helping Colorado homebuyers feel confident about the mortgage process.",
+      "specialties": ["Medical Professionals", "First-Time Home Buyers", "Investment Properties", "Refinancing"],
+      "uniqueStrengths": [
+        "Patient Educator - Breaks down complex mortgage concepts into plain language",
+        "First-Time Buyer Expert - Specializes in guiding new homebuyers through the process",
+        "Medical Professional Knowledge - Experience serving healthcare professionals",
+        "Investment Property Specialist - Understands the unique needs of property investors",
+        "Genuine Care - Truly invested in helping you achieve your homeownership goals"
+      ],
+      "testimonials": []
+    },
     "drake-bloebaum": {
       "name": "Drake Bloebaum",
       "firstName": "Drake",
@@ -631,6 +683,8 @@
     "www.scottbreenmortgage.com": "scott-breen",
     "rorybyrnemortgage.com": "rory-byrne",
     "www.rorybyrnemortgage.com": "rory-byrne",
+    "lilyfleckmortgage.com": "lily-fleck",
+    "www.lilyfleckmortgage.com": "lily-fleck",
     "finfree-ma-sites.vercel.app": "drake-bloebaum",
     "localhost:3000": "drake-bloebaum"
   }
