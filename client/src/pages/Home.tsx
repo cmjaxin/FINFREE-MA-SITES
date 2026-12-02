@@ -188,15 +188,21 @@ export default function Home() {
     document.head.appendChild(breadcrumbScriptEl);
   }, [a]);
 
+  const leadEmail = (a as { leadEmail?: string }).leadEmail;
+  const formEndpoint = leadEmail
+    ? `https://formsubmit.co/${leadEmail}`
+    : "https://www.bntouchmortgage.net/api/webform/";
+
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
     try {
-      await fetch("https://www.bntouchmortgage.net/api/webform/", {
+      await fetch(leadEmail ? `https://formsubmit.co/ajax/${leadEmail}` : formEndpoint, {
         method: "POST",
         body: data,
-        mode: "no-cors",
+        mode: leadEmail ? "cors" : "no-cors",
+        headers: leadEmail ? { Accept: "application/json" } : undefined,
       });
     } catch (_) {
       // no-cors will throw but submission still goes through
@@ -657,7 +663,7 @@ export default function Home() {
             <div style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(91,203,245,0.2)", borderRadius: 10, padding: "2.5rem" }}>
               <div style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#5BCBF5", marginBottom: "0.5rem" }}>Get in Touch</div>
               <h3 style={{ fontSize: "1.2rem", fontWeight: 800, color: "#fff", marginBottom: "1.75rem" }}>Tell Us About Your Goals</h3>
-              <form name="bntWebForm" method="post" action="https://www.bntouchmortgage.net/api/webform/" onSubmit={handleFormSubmit} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" }}>
+              <form name="bntWebForm" method="post" action={formEndpoint} onSubmit={handleFormSubmit} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
                   <label htmlFor="name_1" style={{ fontSize: "0.75rem", fontWeight: 700, color: "#a8c4d8", letterSpacing: "0.05em" }}>First Name</label>
                   <input id="name_1" name="name_1" type="text" required placeholder="First name" style={{ height: 44, padding: "0 0.9rem", borderRadius: 6, border: "1px solid rgba(255,255,255,0.15)", background: "rgba(255,255,255,0.07)", color: "#fff", fontSize: "0.88rem", fontFamily: "'Montserrat', sans-serif", outline: "none" }} />
@@ -683,11 +689,16 @@ export default function Home() {
                     ))}
                   </select>
                 </div>
-                {/* Hidden tracking fields -update per advisor */}
-                <input type="hidden" name="added_source" value={a.bnTouchSource} />
-                <input type="hidden" name="RETURNURL" value="" />
-                <input type="hidden" name="USERID" value={a.bnTouchUserId} />
-                <input type="hidden" name="WEBFORMID" value={a.bnTouchWebFormId} />
+                {leadEmail ? (
+                  <input type="hidden" name="_subject" value={`New lead from ${a.name}'s website`} />
+                ) : (
+                  <>
+                    <input type="hidden" name="added_source" value={a.bnTouchSource} />
+                    <input type="hidden" name="RETURNURL" value="" />
+                    <input type="hidden" name="USERID" value={a.bnTouchUserId} />
+                    <input type="hidden" name="WEBFORMID" value={a.bnTouchWebFormId} />
+                  </>
+                )}
                 <div style={{ gridColumn: "1 / -1", paddingTop: "0.5rem" }}>
                   <button type="submit" style={{ width: "100%", height: 48, background: "#5BCBF5", color: "#0A2540", fontFamily: "'Montserrat', sans-serif", fontSize: "0.82rem", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase", border: "none", borderRadius: 6, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
                     Get My Free Mortgage Strategy
