@@ -4,9 +4,221 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "outputDirectory": "dist/public",
   "routes": [
-    { "src": "/api/(.*)", "dest": "/api/index.ts" },
-    { "src": "/blog(.*)", "dest": "/index.html" },
-    { "src": "/admin(.*)", "dest": "/index.html" },
-    { "src": "/(?!assets/|_next/|api/|public/)(.*)", "dest": "/index.html" }
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.ts"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "skylerfordmortgage.com"
+        }
+      ],
+      "dest": "/skyler-ford.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.skylerfordmortgage.com"
+        }
+      ],
+      "dest": "/skyler-ford.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "drakebloebaummortgage.com"
+        }
+      ],
+      "dest": "/drake-bloebaum.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.drakebloebaummortgage.com"
+        }
+      ],
+      "dest": "/drake-bloebaum.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "matthewsmithmortgage.com"
+        }
+      ],
+      "dest": "/matthew-smith.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.matthewsmithmortgage.com"
+        }
+      ],
+      "dest": "/matthew-smith.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "mikejonesmortgage.com"
+        }
+      ],
+      "dest": "/michael-jones.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.mikejonesmortgage.com"
+        }
+      ],
+      "dest": "/michael-jones.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "benkylemortgage.com"
+        }
+      ],
+      "dest": "/benjamin-kyle.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.benkylemortgage.com"
+        }
+      ],
+      "dest": "/benjamin-kyle.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "davidnelsonmortgage.com"
+        }
+      ],
+      "dest": "/david-nelson.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.davidnelsonmortgage.com"
+        }
+      ],
+      "dest": "/david-nelson.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "rosszimmermanmortgage.com"
+        }
+      ],
+      "dest": "/ross-zimmerman.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.rosszimmermanmortgage.com"
+        }
+      ],
+      "dest": "/ross-zimmerman.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "scottbreenmortgage.com"
+        }
+      ],
+      "dest": "/scott-breen.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.scottbreenmortgage.com"
+        }
+      ],
+      "dest": "/scott-breen.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "rorybyrnemortgage.com"
+        }
+      ],
+      "dest": "/rory-byrne.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.rorybyrnemortgage.com"
+        }
+      ],
+      "dest": "/rory-byrne.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "lilyfleckmortgage.com"
+        }
+      ],
+      "dest": "/lily-fleck.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lilyfleckmortgage.com"
+        }
+      ],
+      "dest": "/lily-fleck.html"
+    },
+    {
+      "src": "/blog(.*)",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/admin(.*)",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/(?!assets/|_next/|api/|public/)(.*)",
+      "dest": "/index.html"
+    }
   ]
 }
