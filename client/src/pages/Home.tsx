@@ -28,6 +28,8 @@ export default function Home() {
   const [showThankYou, setShowThankYou] = useState(false);
   const advisor = getCurrentAdvisor();
   const a = advisor;
+  // Advisors can hide the shared Medical Professionals section by setting hideMedical in advisors.json
+  const hideMedical = (a as { hideMedical?: boolean }).hideMedical === true;
 
   // Update meta tags and schemas for SEO
   useEffect(() => {
@@ -543,6 +545,7 @@ export default function Home() {
       </section>
 
       {/* ── MEDICAL PROFESSIONALS ── */}
+      {!hideMedical && (
       <section style={{ background: "#F0F4F8", padding: "5rem 0" }}>
         <div style={{ maxWidth: 1140, margin: "0 auto", padding: "0 2rem" }}>
           <div style={{ maxWidth: 620, marginBottom: "3rem" }} className="reveal">
@@ -593,6 +596,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ── WHO WE HELP ── */}
       <section style={{ background: "#FAFAFA", padding: "5rem 0" }}>
@@ -614,7 +618,7 @@ export default function Home() {
               { icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5BCBF5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>, title: "Real Estate Investors", body: "Smart financing strategies for building your investment portfolio." },
               { icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5BCBF5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>, title: "Homeowners Refinancing", body: "Lower your rate, tap equity, or restructure for long-term savings." },
               { icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5BCBF5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>, title: "Move-Up Buyers", body: "Upgrade to the home your family needs with a strategy that works." },
-            ].map((item) => (
+            ].filter((item) => !(hideMedical && item.title === "Medical Professionals")).map((item) => (
               <div key={item.title} className="reveal" style={{ background: "#fff", border: "1px solid #e8edf2", borderRadius: 8, padding: "1.5rem" }}>
                 <div style={{ width: 44, height: 44, background: "#EBF6FD", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1rem" }}>{item.icon}</div>
                 <h3 style={{ fontSize: "0.9rem", fontWeight: 800, color: "#0A2540", marginBottom: "0.4rem" }}>{item.title}</h3>

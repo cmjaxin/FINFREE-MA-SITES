@@ -596,6 +596,7 @@
     },
     "miles-lamborne": {
       "name": "Miles Lamborne",
+      "hideMedical": true,
       "firstName": "Miles",
       "title": "Branch Leader and Mortgage Advisor",
       "company": "NEO Home Loans",
