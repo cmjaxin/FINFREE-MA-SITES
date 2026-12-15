@@ -964,6 +964,125 @@
         ]
       }
     },
+    "lauren-martin": {
+    "name": "Lauren Martin",
+    "hideMedical": true,
+    "firstName": "Lauren",
+    "title": "Mortgage Advisor",
+    "company": "NEO Home Loans",
+    "nmls": "2688517",
+    "yearsExperience": "Many",
+    "phone": "(240) 775-1648",
+    "phoneTel": "12407751648",
+    "email": "lauren@lambornelending.com",
+    "address": "900 Bestgate Road, Suite 202, Annapolis, Maryland, 21401",
+    "city": "Annapolis",
+    "state": "Maryland",
+    "stateAbbr": "MD",
+    "applyUrl": "https://neohomeloans.com/start/r/PENDING",
+    "calendarUrl": "",
+    "headshot": "PENDING",
+    "instagram": "https://www.instagram.com/laurendaniellemartin/",
+    "heroBgImage": "https://mettlehq.com/wp-content/uploads/2024/02/Blog-Cover-Photo-2024-02-02T102646.427.png",
+    "heroTestimonialImage": "https://mettlehq.com/wp-content/uploads/2026/08/Ed-ward.png",
+    "heroTestimonialAlt": "Client testimonial - NEO Home Loans",
+    "logoUrl": "https://mettlehq.com/wp-content/uploads/2026/07/Neo-better-Color.png",
+    "reviewsApiKey": "P4QzRCIlzvBbuhx6WI5Vf3lPvpbYOc4RsOdRXFs1TJICt-WcpzoySbIt9iZOp3lNsOJqskVxJ1ub7xSh",
+    "reviewsWidgetKey": "-l-hI5VqDtrz27hhqWWCEA",
+    "bnTouchUserId": "",
+    "bnTouchWebFormId": "",
+    "bnTouchSource": "Lauren Martin",
+    "heroHeadline": [
+      "Don't Just Buy a Home.",
+      "Make a Smarter Financial Decision."
+    ],
+    "heroSubhead": "Buying a home is one of the biggest financial decisions you'll ever make, and you deserve to feel informed and confident throughout the process.",
+    "heroBio": "I assist clients with Conventional, FHA, VA, USDA, refinance, home equity, investment property, down payment assistance, and specialty loan programs.",
+    "trustBarHeading": "Helping Homebuyers in Annapolis, Frederick, Baltimore & Howard County",
+    "trustBarItems": [
+      "Conventional",
+      "FHA",
+      "VA",
+      "USDA",
+      "Refinancing",
+      "Down Payment Assistance"
+    ],
+    "trustBarFootnote": "Serving the Annapolis area, Frederick, the Baltimore area, and Howard County",
+    "reviewsSectionHeading": "See Why Homebuyers Trust Miles",
+    "reviewsSectionSubhead": "Real stories from homebuyers in Maryland and the DMV",
+    "aboutBio": [
+      "Buying a home is one of the biggest financial decisions you'll ever make, and you deserve to feel informed and confident throughout the process. As your Mortgage Advisor, I take the time to explain your options clearly and help you choose a financing strategy that supports your goals, not just focus on the interest rate.",
+      "I assist clients with Conventional, FHA, VA, USDA, refinance, home equity loans, investment property, down payment assistance, and specialty loan programs. Whether you're buying your first home or your fifth, my goal is to provide the knowledge and guidance you need to make empowered decisions and move forward with confidence!"
+    ],
+    "aboutTags": [
+      "Annapolis, MD",
+      "NEO Home Loans",
+      "NMLS #2688517",
+      "First-Time Buyers",
+      "VA & FHA Loans"
+    ],
+    "aboutWhyChoose": [
+      "Conventional, FHA, VA & USDA",
+      "Refinance Options",
+      "Down Payment Assistance",
+      "Investment Property Financing",
+      "Clear Explanations"
+    ],
+    "footerDescription": "Mortgage Advisor with NEO Home Loans helping homebuyers in Annapolis, Frederick, Baltimore and Howard County.",
+    "specialties": [
+      "Conventional",
+      "FHA",
+      "VA",
+      "USDA",
+      "Refinancing",
+      "Investment Property"
+    ],
+    "uniqueStrengths": [
+      "Options Explained Clearly - Helps you choose a financing strategy that fits your goals",
+      "Broad Program Access - Conventional, FHA, VA, USDA and specialty loans",
+      "Guidance at Every Stage - Whether it's your first home or your fifth"
+    ],
+    "testimonials": [],
+    "heroCtaLabel": "Build My Mortgage Plan",
+    "processHeading": "Four Simple Steps",
+    "processSteps": [
+      {
+        "title": "Tell Us About Your Goals",
+        "body": "Discuss your financial situation, homeownership goals and vision for your future."
+      },
+      {
+        "title": "Build Your Mortgage Strategy",
+        "body": "Compare mortgage options side by side and understand their potential financial impact."
+      },
+      {
+        "title": "Buy With Confidence",
+        "body": "Get guidance through the mortgage process, with coordination alongside your Realtor."
+      },
+      {
+        "title": "Build and Protect Your Equity",
+        "body": "Receive ongoing mortgage guidance, home equity insights and annual reviews long after closing."
+      }
+    ],
+    "differentiator": {
+      "heading": "Most mortgage lenders help you buy a home.",
+      "message": "We help you make smarter financial decisions before, during and long after you buy it.",
+      "traditionalTitle": "Traditional mortgage approach",
+      "traditionalItems": [
+        "Focus on getting a loan",
+        "Compare rates and payments",
+        "Transaction-focused service"
+      ],
+      "neoTitle": "The NEO approach",
+      "neoItems": [
+        "Personalized mortgage strategy",
+        "Long-term financial analysis",
+        "Ongoing homeownership guidance"
+      ]
+    },
+    "google": "https://share.google/13Uozmmlrfx35yeVr",
+    "website": "https://loansbylaurenmartin.com/",
+    "leadEmail": "lauren@lambornelending.com"
+    },
     "drake-bloebaum": {
       "name": "Drake Bloebaum",
       "firstName": "Drake",
