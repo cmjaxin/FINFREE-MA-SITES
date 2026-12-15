@@ -213,6 +213,26 @@
       "has": [
         {
           "type": "host",
+          "value": "loansbylaurenmartin.com"
+        }
+      ],
+      "dest": "/lauren-martin.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.loansbylaurenmartin.com"
+        }
+      ],
+      "dest": "/lauren-martin.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
           "value": "www.lambornelending.com"
         }
       ],
