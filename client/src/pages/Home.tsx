@@ -23,13 +23,28 @@ import { getCurrentAdvisor } from "@/lib/advisor-loader";
 import { Testimonials } from "@/components/Testimonials";
 import { Navigation } from "@/components/Navigation";
 
+type ExtraFields = {
+  hideMedical?: boolean;
+  heroCtaLabel?: string;
+  processHeading?: string;
+  processSteps?: { title: string; body: string }[];
+  differentiator?: { heading: string; message: string; traditionalTitle: string; traditionalItems: string[]; neoTitle: string; neoItems: string[] };
+};
+
+const PROCESS_ICONS = [
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5BCBF5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>,
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5BCBF5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>,
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5BCBF5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9.5L12 3L21 9.5V20C21 20.55 20.55 21 20 21H15V15H9V21H4C3.45 21 3 20.55 3 20V9.5Z"/></svg>,
+];
+
 export default function Home() {
   const revealRef = useRef<HTMLDivElement>(null);
   const [showThankYou, setShowThankYou] = useState(false);
   const advisor = getCurrentAdvisor();
   const a = advisor;
   // Advisors can hide the shared Medical Professionals section by setting hideMedical in advisors.json
-  const hideMedical = (a as { hideMedical?: boolean }).hideMedical === true;
+  const extras = a as ExtraFields;
+  const hideMedical = extras.hideMedical === true;
 
   // Update meta tags and schemas for SEO
   useEffect(() => {
@@ -271,7 +286,7 @@ export default function Home() {
               <p style={{ fontSize: "clamp(0.9rem, 2.5vw, 1rem)", color: "#a8c4d8", lineHeight: 1.8, marginBottom: "0.75rem" }}>{a.heroSubhead}</p>
               <p style={{ fontSize: "clamp(0.8rem, 2.2vw, 0.9rem)", color: "#6a8fa8", lineHeight: 1.8, marginBottom: "1.5rem" }}>{a.heroBio}</p>
               <a href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#5BCBF5", color: "#0A2540", fontFamily: "'Montserrat', sans-serif", fontSize: "clamp(0.7rem, 2vw, 0.82rem)", fontWeight: 700, letterSpacing: "0.03em", textTransform: "uppercase", padding: "0.75rem 1.5rem", borderRadius: 4, textDecoration: "none", flexWrap: "wrap" }}>
-                Schedule a free call
+                {extras.heroCtaLabel ?? "Schedule a free call"}
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
             </div>
@@ -461,10 +476,10 @@ export default function Home() {
           <div style={{ textAlign: "center", maxWidth: 520, margin: "0 auto 3rem" }} className="reveal">
             <div style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#5BCBF5", marginBottom: "1rem" }}>Simple Process</div>
             <div style={{ width: "3rem", height: 3, background: "#5BCBF5", borderRadius: 2, margin: "0 auto 1.5rem" }} />
-            <h2 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.4rem)", fontWeight: 800, color: "#0A2540", lineHeight: 1.2 }}>Three Simple Steps</h2>
+            <h2 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.4rem)", fontWeight: 800, color: "#0A2540", lineHeight: 1.2 }}>{extras.processHeading ?? "Three Simple Steps"}</h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: 0, border: "1px solid #dde3ea", borderRadius: 8, overflow: "hidden" }} className="reveal">
-            {[
+            {(extras.processSteps ? extras.processSteps.map((s, i) => ({ num: String(i + 1).padStart(2, "0"), icon: PROCESS_ICONS[i % PROCESS_ICONS.length], title: s.title, body: s.body })) : [
               {
                 num: "01",
                 icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5BCBF5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>,
@@ -483,8 +498,8 @@ export default function Home() {
                 title: "Close with Confidence -and Beyond",
                 body: "We handle the details so you can focus on moving in. And after closing, we stay with you to make sure your mortgage keeps working for you.",
               },
-            ].map((step, idx) => (
-              <div key={step.num} style={{ padding: "2.5rem 2rem", background: "#fff", borderRight: idx < 2 ? "1px solid #e8edf2" : "none" }}>
+            ]).map((step, idx, arr) => (
+              <div key={step.num} style={{ padding: "2.5rem 2rem", background: "#fff", borderRight: idx < arr.length - 1 ? "1px solid #e8edf2" : "none" }}>
                 <div style={{ width: 48, height: 48, background: "#EBF6FD", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1.25rem" }}>{step.icon}</div>
                 <div style={{ fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#5BCBF5", marginBottom: "0.5rem" }}>Step {step.num}</div>
                 <h3 style={{ fontSize: "1rem", fontWeight: 800, color: "#0A2540", marginBottom: "0.75rem", lineHeight: 1.3 }}>{step.title}</h3>
@@ -494,6 +509,33 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {extras.differentiator && (
+      <section style={{ background: "#fff", padding: "5rem 0" }}>
+        <div style={{ maxWidth: 1140, margin: "0 auto", padding: "0 2rem" }}>
+          <div style={{ textAlign: "center", maxWidth: 620, margin: "0 auto 3rem" }} className="reveal">
+            <h2 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.4rem)", fontWeight: 800, color: "#0A2540", lineHeight: 1.2, marginBottom: "1rem" }}>{extras.differentiator.heading}</h2>
+            <p style={{ fontSize: "0.98rem", color: "#555", lineHeight: 1.8 }}>{extras.differentiator.message}</p>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "1.5rem" }} className="reveal">
+            {[
+              { title: extras.differentiator.traditionalTitle, items: extras.differentiator.traditionalItems, bg: "#F4F6F8" },
+              { title: extras.differentiator.neoTitle, items: extras.differentiator.neoItems, bg: "#EBF6FD" },
+            ].map((col) => (
+              <div key={col.title} style={{ background: col.bg, borderRadius: 8, padding: "2rem" }}>
+                <div style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#5BCBF5", marginBottom: "1.25rem" }}>{col.title}</div>
+                {col.items.map((item) => (
+                  <div key={item} style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem", marginBottom: "0.9rem" }}>
+                    <div style={{ width: 8, height: 8, background: "#0A2540", borderRadius: "50%", marginTop: "0.45rem", flexShrink: 0 }} />
+                    <div style={{ fontSize: "0.92rem", fontWeight: 600, color: "#0A2540", lineHeight: 1.5 }}>{item}</div>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      )}
 
       {/* ── NEO EXPERIENCE ── */}
       <section id="experience" style={{ background: "#0A2540", padding: "5rem 0" }}>
