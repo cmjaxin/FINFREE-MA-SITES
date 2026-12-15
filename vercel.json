@@ -203,6 +203,26 @@
       "has": [
         {
           "type": "host",
+          "value": "lambornelending.com"
+        }
+      ],
+      "dest": "/miles-lamborne.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lambornelending.com"
+        }
+      ],
+      "dest": "/miles-lamborne.html"
+    },
+    {
+      "src": "/(?!assets/|api/)(?!.*\\.[a-z0-9]+$)(.*)",
+      "has": [
+        {
+          "type": "host",
           "value": "www.lilyfleckmortgage.com"
         }
       ],

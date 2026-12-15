@@ -32,13 +32,13 @@ export default function Home() {
   // Update meta tags and schemas for SEO
   useEffect(() => {
     // Update page title
-    const title = `${a.name} | Mortgage Advisor | ${a.city}, ${a.state} | NEO Home Loans | NMLS #${a.nmls}`;
+    const title = `${a.name} | Mortgage Advisor | ${a.city}, ${a.stateAbbr} | NEO Home Loans | NMLS #${a.nmls}`;
     document.title = title;
 
     // Update meta description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute("content", `${a.name} is a Mortgage Advisor with NEO Home Loans in ${a.city}, ${a.state}. NMLS #${a.nmls}. ${a.yearsExperience} years of experience helping homebuyers with personalized mortgage strategies. Specializing in ${a.specialties.slice(0, 3).join(", ")}.`);
+      metaDescription.setAttribute("content", `${a.name} is a Mortgage Advisor with NEO Home Loans in ${a.city}, ${a.stateAbbr} (NMLS #${a.nmls}). ${/^\d+\+?$/.test(a.yearsExperience) ? `${a.yearsExperience} years of experience helping homebuyers` : /^many$/i.test(a.yearsExperience) ? "Many years of experience helping homebuyers" : "Helping homebuyers"} with personalized mortgage strategies. Specializing in ${a.specialties.slice(0, 3).join(", ")}.`);
     }
 
     // Update meta keywords

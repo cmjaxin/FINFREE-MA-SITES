@@ -16,7 +16,8 @@ const slugs = [...new Set(Object.values(domainMappings))].filter((slug) => advis
 for (const slug of slugs) {
   const a = advisors[slug];
   const title = `${a.name} | Mortgage Advisor | ${a.city}, ${a.stateAbbr} | NEO Home Loans | NMLS #${a.nmls}`;
-  const description = `${a.name} is a Mortgage Advisor with NEO Home Loans in ${a.city}, ${a.state}. NMLS #${a.nmls}. ${a.yearsExperience} years of experience helping homebuyers with personalized mortgage strategies. Specializing in ${a.specialties.slice(0, 3).join(", ")}.`;
+  const yearsPart = /^\d+\+?$/.test(a.yearsExperience) ? `${a.yearsExperience} years of experience helping homebuyers` : /^many$/i.test(a.yearsExperience) ? "Many years of experience helping homebuyers" : "Helping homebuyers";
+  const description = `${a.name} is a Mortgage Advisor with NEO Home Loans in ${a.city}, ${a.stateAbbr} (NMLS #${a.nmls}). ${yearsPart} with personalized mortgage strategies. Specializing in ${a.specialties.slice(0, 3).join(", ")}.`;
   const keywords = `${a.name}, mortgage advisor, ${a.city}, ${a.state}, NEO Home Loans, NMLS ${a.nmls}, ${a.specialties.join(", ")}, home loans, mortgage strategy`;
   const image = /^https?:\/\//.test(a.headshot) ? a.headshot : "";
 
@@ -24,12 +25,14 @@ for (const slug of slugs) {
     (d) => domainMappings[d] === slug && !d.startsWith("www.") && !d.includes(".vercel.app") && !d.startsWith("localhost"),
   );
 
+  const imageUrl = image || (canonicalDomain && a.headshot ? `https://${canonicalDomain}${a.headshot}` : "");
+
   const ogTags = [
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     canonicalDomain ? `<meta property="og:url" content="https://${canonicalDomain}/" />` : "",
-    image ? `<meta property="og:image" content="${esc(image)}" />` : "",
-    `<meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}" />`,
+    imageUrl ? `<meta property="og:image" content="${esc(imageUrl)}" />` : "",
+    `<meta name="twitter:card" content="${imageUrl ? "summary_large_image" : "summary"}" />`,
   ]
     .filter(Boolean)
     .join("\n    ");
