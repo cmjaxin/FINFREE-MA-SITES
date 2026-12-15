@@ -992,11 +992,8 @@
     "bnTouchUserId": "38777",
     "bnTouchWebFormId": "5361",
     "bnTouchSource": "Lauren Martin",
-    "heroHeadline": [
-      "Don't Just Buy a Home.",
-      "Make a Smarter Financial Decision."
-    ],
-    "heroSubhead": "Buying a home is one of the biggest financial decisions you'll ever make, and you deserve to feel informed and confident throughout the process.",
+    "heroHeadline": ["You Don't Have to Figure Out", "Your Mortgage Alone."],
+    "heroSubhead": "Rates, down payments and loan requirements can make buying a home feel complicated. Let's take the guesswork out of your next move with a personalized mortgage strategy.",
     "heroBio": "I assist clients with Conventional, FHA, VA, USDA, refinance, home equity, investment property, down payment assistance, and specialty loan programs.",
     "trustBarHeading": "Helping Homebuyers in Annapolis, Frederick, Baltimore & Howard County",
     "trustBarItems": [
@@ -1043,7 +1040,7 @@
       "Guidance at Every Stage - Whether it's your first home or your fifth"
     ],
     "testimonials": [],
-    "heroCtaLabel": "Build My Mortgage Plan",
+    "heroCtaLabel": "Let's Talk About My Options",
     "processHeading": "Four Simple Steps",
     "processSteps": [
       {
